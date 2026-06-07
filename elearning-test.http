@@ -1,0 +1,36 @@
+### Login student1
+POST http://localhost:8080/api/elearning/auth/login
+Content-Type: application/json
+
+{
+  "email": "student1@gmail.com",
+  "password": "123456"
+}
+
+### Get my progress
+GET http://localhost:8080/api/elearning/study/my-progress
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Claim certificate - course completed
+POST http://localhost:8080/api/elearning/study/1/claim-certificate
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Claim certificate - course not completed
+POST http://localhost:8080/api/elearning/study/2/claim-certificate
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Refresh token
+POST http://localhost:8080/api/elearning/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "YOUR_REFRESH_TOKEN"
+}
+
+### Logout
+POST http://localhost:8080/api/elearning/auth/logout
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+### Use old token after logout - should be 401
+POST http://localhost:8080/api/elearning/study/1/claim-certificate
+Authorization: Bearer YOUR_OLD_ACCESS_TOKEN
